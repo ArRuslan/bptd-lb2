@@ -81,4 +81,4 @@ function generateLargePrime(k) {
     return -1n;
 }
 
-export {generateLargePrime};
+// export {generateLargePrime};

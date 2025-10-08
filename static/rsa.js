@@ -1,10 +1,6 @@
-import {generateLargePrime} from "./gen_primes.js";
+// import {generateLargePrime} from "./gen_primes.js";
 
 let VERBOSE = false;
-
-export function setVerbose(v) {
-    VERBOSE = !!v;
-}
 
 function log(s = null) {
     if (VERBOSE) {
@@ -123,8 +119,13 @@ function findModInverse(a, m) {
 }
 
 function genKeys(size) {
-    const p = generateLargePrime(size);
-    const q = generateLargePrime(size);
+    let p = -1n, q = -1n;
+
+    while(p === -1n)
+        p = generateLargePrime(size);
+    while(q === -1n)
+        q = generateLargePrime(size);
+
     const mod = BigInt(p) * BigInt(q);
     const phi_N = (BigInt(p) - 1n) * (BigInt(q) - 1n);
     const exp = findCoprime(phi_N);
@@ -172,4 +173,4 @@ function concatUint8(a, b) {
 
 // pub.encrypt(new TextEncoder().encode("yep 123"))
 
-export {genKeys};
+// export {genKeys};

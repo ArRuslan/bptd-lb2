@@ -142,8 +142,8 @@ def gen_key(size: int) -> tuple[PubKey, PrivKey]:
 
 
 def main() -> None:
-    for _ in range(100):
-        pub, priv = gen_key(512)
+    for i in range(10000):
+        pub, priv = gen_key(1024)
         data = b"yep test 123"
 
         try:
@@ -158,7 +158,8 @@ def main() -> None:
             print(f"D: {priv.d}")
             print("-"*32)
 
-        print("Ok")
+        if i % 100 == 0:
+            print(f"Ok {i}")
 
 
 if __name__ == "__main__":
